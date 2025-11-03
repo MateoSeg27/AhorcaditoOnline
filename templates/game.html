@@ -6,26 +6,34 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>Adivina la palabra</h1>
+    <h1>🎯 Adiviná la palabra secreta</h1>
 
-    <p class="palabra">{{ palabra }}</p>
-    <p>Intentos restantes: {{ intentos }}</p>
-    <p>Letras usadas: {{ letras_usadas }}</p>
+    <!-- Palabra oculta con letras adivinadas -->
+    <p class="palabra-grande">{{ palabra }}</p>
+
+    <!-- Estado del juego -->
+    <p><strong>Intentos restantes:</strong> <span class="intentos">{{ intentos }}</span></p>
+    <p><strong>Letras usadas:</strong> <span class="letras">{{ letras_usadas }}</span></p>
 
     {% if not fin %}
-    <form action="/intento" method="post">
-        <input type="text" name="letra" maxlength="1" required>
-        <button type="submit">Probar letra</button>
-    </form>
+        <!-- Formulario para ingresar una letra -->
+        <form action="/intento" method="post">
+            <input type="text" name="letra" maxlength="1" required placeholder="Ingresá una letra">
+            <button type="submit">Probar letra</button>
+        </form>
     {% else %}
+        <!-- Resultado final -->
         {% if intentos > 0 %}
-            <p class="victoria">¡Ganaste! 🎉</p>
+            <p class="victoria">🎉 ¡Ganaste! ¡Muy bien!</p>
         {% else %}
-            <p class="derrota">Perdiste 😢 - La palabra era: {{ palabra_real }}</p>
+            <p class="derrota">😢 Perdiste. La palabra era: <strong>{{ palabra_real }}</strong></p>
         {% endif %}
+
+        <!-- Botón para reiniciar el juego -->
         <form action="/nuevo_juego" method="post">
-            <button type="submit">Jugar otra vez</button>
+            <button type="submit">🔁 Jugar otra vez</button>
         </form>
     {% endif %}
 </body>
 </html>
+

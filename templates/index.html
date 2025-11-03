@@ -7,8 +7,22 @@
 </head>
 <body>
     <h1>🎮 Ahorcadito en Español</h1>
+    <p>Bienvenido al juego del ahorcado. Adiviná la palabra oculta letra por letra. ¡Tenés 6 intentos!</p>
+
     <form action="/nuevo_juego" method="post">
         <button type="submit">Iniciar Juego</button>
     </form>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const cookies = document.cookie;
+            if (cookies.includes("user_id")) {
+                const id = cookies.split("user_id=")[1].split(";")[0];
+                const info = document.createElement("p");
+                info.textContent = "Tu ID de sesión: " + id;
+                document.body.appendChild(info);
+            }
+        });
+    </script>
 </body>
 </html>
